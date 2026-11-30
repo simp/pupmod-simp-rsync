@@ -89,6 +89,31 @@ Clients then connect to the server directly:
 simp_options::rsync::server: 'fqdn.rsync.server'
 ```
 
+### Turning `rsync::server::drop_rsyslog_noise` off with simp/rsyslog 11
+
+simp/rsyslog 11 only purges `/etc/rsyslog.simp.d` when
+`rsyslog::config::purge_rule_dir` is `true`, which the `simp:defaults` profile
+sets. Without the purge, setting `rsync::server::drop_rsyslog_noise` to
+`false` leaves the rules this module wrote
+(`07_simp_drop_rules/00_rsyncd.conf`,
+`07_simp_drop_rules/00_rsync_localhost.conf`) in place, and rsync messages
+keep being dropped.
+
+To remove them, declare them absent in Hiera:
+
+```yaml
+rsyslog::rules:
+  '07_simp_drop_rules/00_rsyncd.conf':
+    ensure: absent
+  '07_simp_drop_rules/00_rsync_localhost.conf':
+    ensure: absent
+```
+
+This only takes effect on nodes where the `rsyslog` class is still in the
+catalog, for example through `simp_rsyslog`. Elsewhere, delete the file by
+hand. rsyslog reads the change at its next restart, unless
+`rsyslog::restart_on_change` or the rsyslog service parameters are set.
+
 ## Reference
 
 Please refer to the [REFERENCE.md](./REFERENCE.md).
