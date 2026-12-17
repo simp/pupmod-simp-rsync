@@ -1,3 +1,6 @@
+* Thu Dec 17 2026 Mike Riddle <mike@sicura.us> - 8.2.2
+- Allow simp/stunnel 11.x
+
 * Mon Nov 23 2026 Hazel Caballero <hazel@sicura.us> - 8.2.1
 - Fixed the README's "Without stunnel" example, which omitted the `hosts_allow`
   each `rsync::server::section` needs to accept remote clients
